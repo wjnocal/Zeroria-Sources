@@ -1,12 +1,12 @@
 {
-  "version": 1,
+  "version": 2,
   "api": 1,
   "rule": {
     "id": "xiaoshuohu",
     "name": "小说虎",
     "baseUrl": "https://www.xiaoshuohu.com/",
     "enabled": true,
-    "comment": "不支持站内搜索，可粘贴详情页 URL 下载",
+    "comment": "仅支持粘贴详情页网址。站点可能要求网页验证。",
     "search": {
       "disabled": true,
       "url": "https://www.sososhu.com/?q=%s&site=xshbook",
@@ -34,6 +34,7 @@
       "maxIntervalMillis": 1600,
       "maxRetries": 2,
       "concurrency": 3
-    }
+    },
+    "mayRequireVerification": true
   }
 }

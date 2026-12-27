@@ -1,12 +1,12 @@
 {
-  "version": 1,
+  "version": 2,
   "api": 1,
   "rule": {
     "id": "tianxibook",
     "name": "新天禧小说",
     "baseUrl": "https://www.xtxxs9.com/",
     "enabled": true,
-    "comment": "限流书源；下载过快会导致章节内容为空",
+    "comment": "书站和搜索服务使用不同域名，可能需要分别完成网页验证。",
     "search": {
       "url": "https://www.sososhu.com/?q=%s&site=xtxxs",
       "method": "get",
@@ -36,6 +36,7 @@
       "maxIntervalMillis": 3000,
       "maxRetries": 2,
       "concurrency": 3
-    }
+    },
+    "mayRequireVerification": true
   }
 }

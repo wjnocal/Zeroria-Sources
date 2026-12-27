@@ -9,7 +9,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import catalog
-from rules import check_rule, validate, NOVEL
+from rules import check_rule, validate, MAX_API, NOVEL
 from upstream import changes
 
 
@@ -83,6 +83,52 @@ class CatalogTest(unittest.TestCase):
         for field, value in [("version", True), ("api", 0), ("version", 2147483648)]:
             with self.subTest(field=field, value=value), self.assertRaises(ValueError):
                 validate({**self.data, field: value}, NOVEL, "entry")
+
+    def test_profile_vectors(self):
+        vectors = catalog.parse((ROOT / "tests/browser-profile.json").read_bytes())
+        for case in vectors["cases"]:
+            with self.subTest(case=case):
+                rule = {**vectors["baseRule"], **case["fields"]}
+                wrapper = dict(version=1, api=case["api"], rule=rule)
+                if case["expect"] == "reject":
+                    with self.assertRaises(ValueError):
+                        validate(wrapper, NOVEL, "entry")
+                        check_rule(rule)
+                else:
+                    validate(wrapper, NOVEL, "entry")
+                    check_rule(rule)
+                    self.assertEqual(rule.get("browserProfile", "mobile"), case["expect"])
+
+    def test_index_advertises_unknown_capabilities_but_cannot_publish_them(self):
+        future = copy.deepcopy(self.old)
+        row = next(row for row in future["novels"] if row["id"] == "d8zw")
+        row["api"] = MAX_API + 1
+        self.assertEqual(catalog.index(catalog.encode(future)), future)
+        self.data["api"] = MAX_API + 1
+        self.source.write_bytes(catalog.encode(self.data))
+        with self.assertRaisesRegex(ValueError, "api"):
+            catalog.entries(self.root)
+
+    def test_profile_upgrade_and_rollback(self):
+        rule = self.data["rule"]
+        self.data["version"] += 1
+        self.data["api"] = 2
+        rule["browserProfile"] = "desktop"
+        self.source.write_bytes(catalog.encode(self.data))
+        upgraded = catalog.index(catalog.generate(self.root, self.old))
+        self.assertEqual(upgraded["schema"], 1)
+        self.assertEqual(upgraded["revision"], self.old["revision"] + 1)
+        self.assertEqual(next(r for r in upgraded["novels"] if r["id"] == "d8zw")["api"], 2)
+        self.data["version"] += 1
+        del rule["browserProfile"]
+        self.data["api"] = 1
+        self.source.write_bytes(catalog.encode(self.data))
+        with self.assertRaisesRegex(ValueError, "api downgrade"):
+            catalog.generate(self.root, upgraded)
+        self.data["api"] = 2
+        self.source.write_bytes(catalog.encode(self.data))
+        self.assertEqual(catalog.index(catalog.generate(self.root, upgraded))["revision"],
+                         upgraded["revision"] + 1)
 
     def test_bad_rules(self):
         for path, value in [

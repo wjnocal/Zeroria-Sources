@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import catalog
 import export_bundle
+from rules import MAX_API
 
 
 class BundleTest(unittest.TestCase):
@@ -60,10 +61,30 @@ class BundleTest(unittest.TestCase):
             export_bundle.export(self.root, self.out)
         self.assertFalse(self.out.exists())
 
+    def test_export_separate_client_capabilities(self):
+        sample = catalog.parse((ROOT / "tests/browser-profile.json").read_bytes())["baseRule"]
+        files = []
+        for key, api in (("legacyreader", 1), ("desktopreader", 2)):
+            rule = dict(sample, id=key)
+            if api == 2:
+                rule["browserProfile"] = "desktop"
+            data = dict(version=1, api=api, rule=rule)
+            (self.root / "novels" / (key + ".json")).write_bytes(catalog.encode(data))
+            files.append(rule)
+        rows = catalog.entries(self.root)
+        mixed = [rows[r["id"]] for r in files]
+        self.assertEqual(export_bundle.extract_rules(self.root, mixed[:1], 1), files[:1])
+        with self.assertRaisesRegex(ValueError, "desktopreader: unsupported rule API 2"):
+            export_bundle.extract_rules(self.root, mixed, 1)
+        self.assertEqual(export_bundle.extract_rules(self.root, mixed), files)
+        for unsupported in [True, 0, MAX_API + 1]:
+            with self.subTest(api=unsupported), self.assertRaisesRegex(ValueError, "unsupported client"):
+                export_bundle.extract_rules(self.root, mixed, unsupported)
+
     def test_reject_future_api(self):
         entry = catalog.index((self.root / "index.json").read_bytes())["novels"][0]
         with self.assertRaisesRegex(ValueError, "unsupported rule API"):
-            export_bundle.extract_rules(self.root, [dict(entry, api=2)])
+            export_bundle.extract_rules(self.root, [dict(entry, api=MAX_API + 1)])
 
 
 if __name__ == "__main__":

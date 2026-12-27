@@ -2,6 +2,7 @@
 import re
 from urllib.parse import urlsplit
 
+MAX_API = 2
 INT = {"type": "integer", "minimum": 1, "maximum": 2147483647}
 ID = {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,47}$"}
 NAME = {"type": "string", "minLength": 1, "maxLength": 80}
@@ -50,10 +51,16 @@ CRAWL = record("", timeoutMillis=TIMEOUT, minIntervalMillis=INTERVAL, maxInterva
                maxRetries={"type": "integer", "minimum": 0, "maximum": 5},
                concurrency={"type": "integer", "minimum": 1, "maximum": 5})
 RULE = record("id name baseUrl search toc chapter", id=ID, name=NAME, baseUrl=URL,
+              browserProfile={"type": "string", "enum": ["mobile", "desktop"]},
               enabled=BOOL, defaultSelected=BOOL, mayRequireVerification=BOOL, needProxy=BOOL,
               comment={"type": "string", "maxLength": 1024},
               search=SEARCH, book=BOOK, toc=TOC, chapter=CHAPTER, crawl=CRAWL)
-NOVEL = record("version api rule", version=INT, api=INT, rule=RULE)
+# Index entries can advertise a newer API. Catalog publishers must understand
+# each rule they actually package, including its version-dependent fields.
+NOVEL = record("version api rule", version=INT, api=dict(INT, maximum=MAX_API), rule=RULE)
+NOVEL["if"] = {"properties": {"api": {"const": 1}}}
+NOVEL["then"] = {"properties": {"rule": {"properties": {"browserProfile": False}}}}
+NOVEL["else"] = {"properties": {"rule": {"properties": {"id": {"not": {"const": "fanqie"}}}}}}
 
 
 def schemas():
@@ -103,6 +110,13 @@ def validate(value, schema, path):
             if "propertyNames" in schema:
                 require(re.fullmatch(schema["propertyNames"]["pattern"], key), f"{path}: invalid key")
             validate(element, child, f"{path}.{key}")
+        # Mirror the single conditional in the generated rule schema.
+        if schema is NOVEL:
+            rule = value["rule"]
+            if value["api"] == 1:
+                require("browserProfile" not in rule, f"{path}: browserProfile requires API 2")
+            else:
+                require(rule["id"] != "fanqie", f"{path}: fanqie is a built-in API 1 source")
 
 
 CLEARTEXT = {

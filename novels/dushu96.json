@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "api": 1,
   "rule": {
     "id": "dushu96",
@@ -38,6 +38,7 @@
       "maxIntervalMillis": 5000,
       "maxRetries": 2,
       "concurrency": 1
-    }
+    },
+    "mayRequireVerification": true
   }
 }

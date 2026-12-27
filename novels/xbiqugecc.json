@@ -1,14 +1,14 @@
 {
-  "version": 1,
-  "api": 1,
+  "version": 2,
+  "api": 2,
   "rule": {
     "id": "xbiqugecc",
     "name": "笔趣阁中文网",
-    "baseUrl": "https://www.xbiquge.cc/",
+    "baseUrl": "https://xbiquge.cc/",
     "enabled": true,
-    "comment": "限流书源，目录链接由 read_tz 生成，连接偶有超时",
+    "comment": "使用不带 www 的电脑版地址。部分章节暂未提供正文，请稍后重试或换源。",
     "search": {
-      "url": "https://www.xbiquge.cc/search.html",
+      "url": "https://xbiquge.cc/search.html",
       "method": "post",
       "data": {
         "submit": "搜索",
@@ -25,11 +25,11 @@
       "url": "https?://(?:www\\.)?xbiquge\\.cc/book/(\\d+)(?:/|$)"
     },
     "toc": {
-      "url": "https://www.xbiquge.cc/book/%s/ml1.html",
+      "url": "https://xbiquge.cc/book/%s/ml1.html",
       "list": "ul.yanqing_list",
       "item": "ul.yanqing_list > li > a",
       "nextPage": "select > option",
-      "baseUri": "https://www.xbiquge.cc/book/%s/"
+      "baseUri": "https://xbiquge.cc/book/%s/"
     },
     "chapter": {
       "title": "h2.chapter-title",
@@ -41,11 +41,12 @@
       "sameChapterOnly": true
     },
     "crawl": {
-      "timeoutMillis": 18000,
+      "timeoutMillis": 25000,
       "minIntervalMillis": 800,
       "maxIntervalMillis": 1500,
       "maxRetries": 2,
-      "concurrency": 4
-    }
+      "concurrency": 2
+    },
+    "browserProfile": "desktop"
   }
 }

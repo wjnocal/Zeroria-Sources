@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "api": 1,
   "rule": {
     "id": "hetushu",
@@ -8,7 +8,7 @@
     "enabled": true,
     "mayRequireVerification": true,
     "defaultSelected": false,
-    "comment": "直接访问官网，需验证时可用内置浏览器阅读",
+    "comment": "站点可能要求网页验证，部分章节存在段落乱序风险，建议先试读核对。",
     "search": {
       "url": "https://www.hetushu.com/search/?keyword=%s",
       "method": "get",

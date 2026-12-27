@@ -8,13 +8,15 @@ import subprocess
 import sys
 
 import catalog
+from rules import MAX_API
 
 
-def extract_rules(root, entries):
+def extract_rules(root, entries, max_api=MAX_API):
+    catalog.require(type(max_api) is int and 1 <= max_api <= MAX_API, "unsupported client API")
     rules = []
     for entry in entries:
         source = entry["id"]
-        catalog.require(entry["api"] == 1, f"{source}: unsupported rule API {entry['api']}")
+        catalog.require(1 <= entry["api"] <= max_api, f"{source}: unsupported rule API {entry['api']}")
         raw = catalog.read(root / "novels" / (source + ".json"), 65536)
         # Hash these exact bytes again in case the checkout changed after validation.
         catalog.require(sha256(raw).hexdigest() == entry["sha256"],
@@ -23,7 +25,7 @@ def extract_rules(root, entries):
     return rules
 
 
-def export(root, destination):
+def export(root, destination, max_api=MAX_API):
     if destination.exists() or destination.is_symlink():
         raise FileExistsError(f"destination already exists: {destination}")
     raw = catalog.read(root / "index.json", 131072)
@@ -35,7 +37,8 @@ def export(root, destination):
     fingerprint = sha256(der).hexdigest()
     catalog.require(raw == catalog.check_content(root), "index changed during export")
     index = catalog.index(raw)
-    rules = extract_rules(root, index["novels"])
+    # Never filter the signed manifest or strip fields for an older client.
+    rules = extract_rules(root, index["novels"], max_api)
     files = {"source_versions.json": raw, "source_versions.sig": signed,
              "online_sources.json": catalog.encode(rules)}
     destination.mkdir(parents=True, exist_ok=False)
@@ -58,7 +61,10 @@ def export(root, destination):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output_directory", metavar="OUTPUT_DIRECTORY", type=Path)
+    parser.add_argument("--max-api", type=int, choices=range(1, MAX_API + 1), default=MAX_API,
+                        help="highest rule API supported by the target client (default: %(default)s)")
+    args = parser.parse_args()
     try:
-        export(catalog.ROOT, parser.parse_args().output_directory)
+        export(catalog.ROOT, args.output_directory, args.max_api)
     except (ValueError, OSError, RecursionError, subprocess.CalledProcessError) as exc:
         sys.exit(f"bundle error: {exc}")

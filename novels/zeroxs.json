@@ -1,12 +1,12 @@
 {
-  "version": 1,
-  "api": 1,
+  "version": 2,
+  "api": 2,
   "rule": {
     "id": "zeroxs",
     "name": "零点小说",
     "baseUrl": "https://www.0xs.net/",
     "enabled": true,
-    "comment": "限流严重，过快会被替换为访问太频繁提示",
+    "comment": "使用电脑版页面，请求间隔约 30 秒。站点完整目录偶尔不可用，详情页可能仅提供最近更新试读。",
     "search": {
       "url": "https://www.0xs.net/search.html?kw=%s",
       "method": "get",
@@ -39,6 +39,7 @@
       "maxIntervalMillis": 33000,
       "maxRetries": 2,
       "concurrency": 1
-    }
+    },
+    "browserProfile": "desktop"
   }
 }

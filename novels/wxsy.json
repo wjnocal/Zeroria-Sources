@@ -1,12 +1,12 @@
 {
-  "version": 1,
+  "version": 2,
   "api": 1,
   "rule": {
     "id": "wxsy",
     "name": "顶点小说",
     "baseUrl": "https://www.wxsy.net/",
     "enabled": true,
-    "comment": "搜索可能需要网页验证，正文有访问频率限制",
+    "comment": "原域名曾暂停解析。已保留原书源，可以手动复测，恢复前建议选择其他书源。",
     "search": {
       "url": "https://www.wxsy.net/search.html",
       "method": "post",
