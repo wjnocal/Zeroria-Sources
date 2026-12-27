@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "api": 1,
+  "rule": {
+    "id": "sudugu",
+    "name": "速读谷",
+    "baseUrl": "https://www.suduguu.com/",
+    "needProxy": true,
+    "enabled": true,
+    "comment": "限流书源；全局代理环境可用，线程数保持 1",
+    "search": {
+      "url": "https://www.suduguu.com/i/sor.aspx?key=%s",
+      "method": "get",
+      "result": ".container > div",
+      "bookName": "div > h3 > a",
+      "author": "div > p:nth-child(3)",
+      "latestChapter": "div > ul > li:nth-child(1) > a",
+      "lastUpdateTime": "div > ul > li:nth-child(1) > i"
+    },
+    "book": {
+      "url": "https://www.suduguu.com/(.*?)/",
+      "bookName": ".item > div > h1 > a",
+      "author": ".item > div > p:nth-child(3) > a",
+      "intro": ".des.bb",
+      "category": ".item > div > p:nth-child(2) > span:nth-child(2)"
+    },
+    "toc": {
+      "item": "#list > ul > li > a",
+      "nextPage": "#pages > .gr"
+    },
+    "chapter": {
+      "title": ".submenu > h1",
+      "content": ".con",
+      "paragraphTagClosed": true,
+      "filterTxt": "\\(本章完\\)",
+      "filterTag": "script",
+      "nextPage": ".prenext > span:nth-child(3) > a"
+    },
+    "crawl": {
+      "timeoutMillis": 18000,
+      "minIntervalMillis": 3000,
+      "maxIntervalMillis": 5000,
+      "maxRetries": 2,
+      "concurrency": 1
+    }
+  }
+}

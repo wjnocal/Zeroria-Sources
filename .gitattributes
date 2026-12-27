@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# These are byte-addressed. Never transcode them in a checkout.
+novels/*.json -text
+index.json -text
+index.sig -text

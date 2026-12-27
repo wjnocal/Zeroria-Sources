@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "api": 1,
+  "rule": {
+    "id": "xbiqugecc",
+    "name": "笔趣阁中文网",
+    "baseUrl": "https://www.xbiquge.cc/",
+    "enabled": true,
+    "comment": "限流书源，目录链接由 read_tz 生成，连接偶有超时",
+    "search": {
+      "url": "https://www.xbiquge.cc/search.html",
+      "method": "post",
+      "data": {
+        "submit": "搜索",
+        "s": "%s"
+      },
+      "result": "ul.txt-list > li",
+      "bookName": "span.s2 > a",
+      "author": "span.s3 > a",
+      "category": "span.s1",
+      "latestChapter": "span.s4 > a",
+      "lastUpdateTime": "span.s5"
+    },
+    "book": {
+      "url": "https?://(?:www\\.)?xbiquge\\.cc/book/(\\d+)(?:/|$)"
+    },
+    "toc": {
+      "url": "https://www.xbiquge.cc/book/%s/ml1.html",
+      "list": "ul.yanqing_list",
+      "item": "ul.yanqing_list > li > a",
+      "nextPage": "select > option",
+      "baseUri": "https://www.xbiquge.cc/book/%s/"
+    },
+    "chapter": {
+      "title": "h2.chapter-title",
+      "content": "div.info_dv1@java:writelnBase64",
+      "paragraphTagClosed": true,
+      "filterTxt": "请勿开启浏览器阅读模式，否则将导致章节内容缺失及无法阅读下一章。|\\(本章完\\)",
+      "filterTag": "script",
+      "nextPage": "div.read_btn > a:contains(下一章), a:contains(下一页)",
+      "sameChapterOnly": true
+    },
+    "crawl": {
+      "timeoutMillis": 18000,
+      "minIntervalMillis": 800,
+      "maxIntervalMillis": 1500,
+      "maxRetries": 2,
+      "concurrency": 4
+    }
+  }
+}

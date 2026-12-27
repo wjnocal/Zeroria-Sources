@@ -1,0 +1,60 @@
+# Zeroria Sources
+
+Zeroria 的公开小说书源仓库。网站调整搜索地址、目录结构、正文选择器或请求间隔后，维护者可以单独发布规则。支持本协议的客户端只需获取变更的文件。
+
+- [已发布索引](index.json) · [规则目录](novels) · [索引签名](index.sig) · [验签公钥](public.pem)
+- [跨平台接入协议](docs/protocol.md) · [索引格式](schema/index.schema.json) · [单源格式](schema/novel.schema.json)
+- [Android 漫画开发分支](https://github.com/wjnocal/Zeroria-Android/tree/feature/mangadex-comics)
+
+首批目录由 Zeroria Android 4.223 的 32 项内置配置导出。其中 31 个普通小说源按客户端能力更新，番茄使用固定的内置适配器。漫画、账户、令牌、下载文件和用户数据均不随仓库分发。
+
+## 在客户端使用
+
+支持应用内更新的 Android 版本可在小说书源管理页检查更新。旧版需要先升级到支持此协议的客户端。首次启动和无网络时可以使用内置规则。规则发布并不保证目标网站始终可访问。
+
+iOS 与 HarmonyOS 的接入方可使用相同的索引、稳定 ID、版本和验签公钥。是否已实现更新入口取决于各客户端的版本。详见[接入协议与验收清单](docs/protocol.md)。
+
+## 贡献一条规则
+
+1. 在 `novels/` 下修改站点对应的 JSON。文件名必须等于 `rule.id` 加 `.json`。不要更换已发布的 ID。用户可能以它保存书籍来源和选择偏好。
+2. 修改后将文件顶层 `version` 加一。新增源从 1 开始，当前规则能力级别 `api` 为 1。新增站点使用 HTTPS。不再维护的站点把 `rule.enabled` 设为 `false` 并更新版本，保留原 ID。
+3. 用无账号的公开样本核对搜索、书籍详情、目录、首章和翻页。若网站要求登录、验证或特定网络，请在说明里标明。不要提交凭证、会话、私人网址、小说正文或可执行代码。
+4. 提交只包含待审核改动的 PR。索引由工具生成，贡献者无需签名私钥。CI 会使用基准分支的工具检查格式和版本，并在任务摘要中显示预期索引差异。
+
+维护者需在合入主分支前确认来源、许可、网站访问约束、模板安全及跨端兼容性。仅合入已完成签名的目录，避免在主分支留下未签名的中间状态。
+
+## 本地验证与发布
+
+需要 Python 3.9 或更新版本和 OpenSSL。Python 工具只使用标准库。首次使用时，请从可信渠道核对公钥。验证已发布的目录及运行离线回归测试可执行以下命令。
+
+```sh
+python3 tools/catalog.py verify
+python3 -m unittest discover -s tests -v
+```
+
+维护者应在受信任的本地副本中审核并应用规则改动。请先将当前已签名的 `index.json` 保存到仓库外，再运行生成和签名步骤。签名密钥应保存在仓库外，限制文件读取权限，并独立备份。不要将其交给第三方工作流或上传到 GitHub。
+
+```sh
+python3 tools/catalog.py build
+python3 tools/catalog.py sign --key /path/outside/repo/sources-private.pem
+python3 tools/catalog.py verify --base /path/outside/repo/previous-index.json
+python3 -m unittest discover -s tests -v
+```
+
+`build` 会自动重算文件摘要，保留已有顺序，在末尾按 ID 排列新源。有内容变化时会增加索引的 `revision`。也可以通过 `--revision N` 指定更高的批次号。相同版本下的字节变动、降级、移除 ID 或修改番茄保留项都会导致生成失败。发布前把变动的 `novels/*.json`、`index.json` 和 `index.sig` 放在同一个提交中，原子发布到本仓库的 `main`。发布检查会验证签名、文件摘要及版本前进关系。
+
+如果某条规则有误，请将上一版可用内容复制回来，使用更高的规则版本和索引批次重新签名发布。直接回退已发布的版本号会被客户端拒绝。
+
+## 上游变更跟踪
+
+[Review upstream changes](.github/workflows/upstream.yml) 每周一 UTC 03:17 比较 [freeok/so-novel](https://github.com/freeok/so-novel) 与[已审核基准](https://github.com/freeok/so-novel/tree/88de8b63d350c53f47a6f26f6af98a8c8304caa7/bundle/rules)，也可在 Actions 中手动运行。任务摘要列出新增、移除、变更的规则和涉及的 Java 文件。工作流只有读取权限，不运行上游程序、不自动导入或签名。完成审核后再更新 [tools/upstream.py](tools/upstream.py) 中的基准。
+
+也可以对一份含基准和目标提交的本地 so-novel 完整副本生成报告。
+
+```sh
+python3 tools/upstream.py /path/to/so-novel
+```
+
+## 许可与来源
+
+遵循 [AGPL-3.0-only](LICENSE)。来源、适配记录和第三方项目见 [NOTICE](NOTICE)。请按网站使用条款与适用法律访问有权阅读的内容。

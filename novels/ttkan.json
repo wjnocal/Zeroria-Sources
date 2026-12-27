@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "api": 1,
+  "rule": {
+    "id": "ttkan",
+    "name": "天天看小说",
+    "baseUrl": "https://cn.ttkan.co/",
+    "enabled": true,
+    "comment": "不支持搜索，可粘贴详情页 URL 下载",
+    "search": {
+      "disabled": true
+    },
+    "book": {
+      "url": "https://cn.ttkan.co/novel/chapters/(.*?)",
+      "bookName": "meta[name=\"og:novel:book_name\"]",
+      "author": "meta[name=\"og:novel:author\"]",
+      "intro": "meta[name=\"og:description\"]",
+      "category": "meta[name=\"og:novel:category\"]",
+      "latestChapter": "meta[name=\"og:novel:latest_chapter_name\"]",
+      "status": "meta[name=\"og:novel:status\"]"
+    },
+    "toc": {
+      "item": ".full_chapters > div:nth-child(1) > a"
+    },
+    "chapter": {
+      "title": ".title > h1",
+      "content": "div.content",
+      "paragraphTagClosed": true,
+      "filterTxt": "\\(本章完\\)",
+      "filterTag": "a, center, div, script"
+    },
+    "crawl": {
+      "timeoutMillis": 15000,
+      "minIntervalMillis": 800,
+      "maxIntervalMillis": 1600,
+      "maxRetries": 2,
+      "concurrency": 3
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "api": 1,
+  "rule": {
+    "id": "fsshu",
+    "name": "笔趣屋",
+    "baseUrl": "https://www.fsshu.com/",
+    "enabled": true,
+    "needProxy": true,
+    "comment": "需代理，目录及正文分页",
+    "search": {
+      "url": "https://www.fsshu.com/search.php?q=%s",
+      "method": "get",
+      "result": ".box.hot dl",
+      "bookName": "dd > h3 > a",
+      "author": "dd.book_other > span",
+      "latestChapter": "dd.book_other a",
+      "stripTitlePrefix": true
+    },
+    "book": {
+      "url": "https?://(?:www\\.)?fsshu\\.com/biquge/(\\d+/\\d+)(?:/|$)"
+    },
+    "toc": {
+      "url": "https://www.fsshu.com/biquge/%s/index_1.html",
+      "baseUri": "https://www.fsshu.com/biquge/%s/",
+      "item": ".book_list2 > ul > li > a",
+      "nextPage": ".pagination li.page-item.active + li > a"
+    },
+    "chapter": {
+      "title": "h1",
+      "content": "article.font_max",
+      "paragraphTagClosed": false,
+      "filterTxt": "第\\(\\d+/\\d+\\)页|正在手打中，请稍等片刻|内容更新后，请重新刷新页面，即可获取最新更新！",
+      "filterTag": "script",
+      "nextPage": "#next1, a:contains(下一页)",
+      "sameChapterOnly": true
+    },
+    "crawl": {
+      "timeoutMillis": 18000,
+      "minIntervalMillis": 400,
+      "maxIntervalMillis": 1000,
+      "maxRetries": 2,
+      "concurrency": 3
+    }
+  }
+}

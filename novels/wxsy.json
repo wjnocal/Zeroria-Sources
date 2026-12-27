@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "api": 1,
+  "rule": {
+    "id": "wxsy",
+    "name": "顶点小说",
+    "baseUrl": "https://www.wxsy.net/",
+    "enabled": true,
+    "comment": "搜索可能需要网页验证，正文有访问频率限制",
+    "search": {
+      "url": "https://www.wxsy.net/search.html",
+      "method": "post",
+      "data": {
+        "s": "%s"
+      },
+      "result": "body > div.container > div:nth-child(1) > div > ul > li",
+      "bookName": "span.s2 > a",
+      "author": "span.s3 > a",
+      "category": "span.s1",
+      "latestChapter": "span.s4 > a",
+      "lastUpdateTime": "span.s5"
+    },
+    "book": {
+      "url": "https://www.wxsy.net/novel/(.*?)/"
+    },
+    "toc": {
+      "url": "https://www.wxsy.net/novel/%s/chapter_1.html",
+      "item": ".biqunaicc > div:nth-child(2) > div > ul > li > a",
+      "nextPage": ".biqunaicc > div:nth-child(2) > div > div:nth-child(2) > select > option"
+    },
+    "chapter": {
+      "title": "h3",
+      "content": ".row-detail > div > div@java:base64.decode()",
+      "paragraphTagClosed": true,
+      "filterTxt": "请勿开启浏览器阅读模式，否则将导致章节内容缺失及无法阅读下一章。|\\(本章完\\)",
+      "filterTag": "h3, div, p[style=font-size:12px;]",
+      "nextPage": ".row.row-detail > div > div > div:nth-child(2) > a:nth-child(4)"
+    },
+    "crawl": {
+      "timeoutMillis": 15000,
+      "minIntervalMillis": 1200,
+      "maxIntervalMillis": 2200,
+      "maxRetries": 2,
+      "concurrency": 1
+    },
+    "mayRequireVerification": true
+  }
+}

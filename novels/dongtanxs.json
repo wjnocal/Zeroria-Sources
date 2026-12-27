@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "api": 1,
+  "rule": {
+    "id": "dongtanxs",
+    "name": "东滩小说",
+    "baseUrl": "http://www.dongtanxs.com/",
+    "enabled": true,
+    "comment": "Cloudflare 书源；普通请求失败时可在内置浏览器通过验证后在线阅读",
+    "search": {
+      "url": "http://www.dongtanxs.com/s.php?ie=utf-8&q=%s",
+      "method": "get",
+      "result": ".bookinfo",
+      "bookName": "h4 > a",
+      "author": "div.author",
+      "category": "div.cat",
+      "latestChapter": "div.update > a"
+    },
+    "book": {},
+    "toc": {
+      "item": "dl > dt:nth-of-type(2) ~ dd > a"
+    },
+    "chapter": {
+      "title": ".content > h1",
+      "content": "#content",
+      "paragraphTagClosed": false,
+      "filterTxt": "http://www\\.dongtanxs\\.com/dongtan\\d+/\\d+\\.html\\s*|请记住本书首发域名：www\\.dongtanxs\\.com。东滩小说手机版阅读网址：m\\.dongtanxs\\.com",
+      "filterTag": "script"
+    },
+    "crawl": {
+      "timeoutMillis": 18000,
+      "minIntervalMillis": 3000,
+      "maxIntervalMillis": 5000,
+      "maxRetries": 2,
+      "concurrency": 1
+    }
+  }
+}

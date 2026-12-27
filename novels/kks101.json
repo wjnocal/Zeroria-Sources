@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "api": 1,
+  "rule": {
+    "id": "kks101",
+    "name": "101看书",
+    "baseUrl": "https://101kks.com/",
+    "needProxy": true,
+    "enabled": true,
+    "comment": "需要代理，目录 AJAX 可能触发 Cloudflare；可在内置浏览器通过验证后在线阅读",
+    "search": {
+      "url": "https://101kks.com/search/%s/1.html",
+      "method": "get",
+      "result": "#article_list_content > li > div.newnav",
+      "bookName": "h3 > a:nth-child(2)",
+      "author": "div.labelbox > label:nth-child(1)",
+      "category": "div.labelbox > label:nth-child(2)",
+      "status": "div.labelbox > label:nth-child(3)",
+      "latestChapter": "div.zxzj > p > a",
+      "nextPage": "#pagelink > a:not(.pgroup):not(.ngroup):not(.next)"
+    },
+    "book": {
+      "url": "https://101kks.com/book/(.*?).html"
+    },
+    "toc": {
+      "url": "https://101kks.com/ajax_novels/chapterlist/%s.html",
+      "item": "body > ul > li > a"
+    },
+    "chapter": {
+      "title": ".txtnav > h1",
+      "content": "#txtcontent",
+      "paragraphTagClosed": false,
+      "filterTxt": "\\(本章完\\)",
+      "filterTag": "div"
+    },
+    "crawl": {
+      "timeoutMillis": 18000,
+      "minIntervalMillis": 3000,
+      "maxIntervalMillis": 5000,
+      "maxRetries": 2,
+      "concurrency": 1
+    }
+  }
+}

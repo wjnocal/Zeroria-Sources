@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "api": 1,
+  "rule": {
+    "id": "xiaoshuohu",
+    "name": "小说虎",
+    "baseUrl": "https://www.xiaoshuohu.com/",
+    "enabled": true,
+    "comment": "不支持站内搜索，可粘贴详情页 URL 下载",
+    "search": {
+      "disabled": true,
+      "url": "https://www.sososhu.com/?q=%s&site=xshbook",
+      "method": "get",
+      "result": "body > div.wrap > div > div > div",
+      "bookName": "dl > dt > a",
+      "author": "dl > dt > span"
+    },
+    "book": {
+      "url": "https://www.xiaoshuohu.com/0/(.*?)/"
+    },
+    "toc": {
+      "item": "#list > dl > dd > a"
+    },
+    "chapter": {
+      "title": ".bookname > h1",
+      "content": "#content",
+      "paragraphTagClosed": true,
+      "filterTxt": "\\(本章完\\)|一秒记住.↘小说虎首\\^发↘.手机用户输入地址：m.xshbook.com|支持.^完\\*本\\*神\\*站\\*^.把本站分享那些需要的小伙伴！找不到书请留言！|（记住本站网址，，方便下次或且百度输入“”，就能进入本站）|手机直接访问:m.xshbook .com|记不住网址，可以百度搜索:【小说虎 】|↘完♂本♂神♂立占↙手机用户输入地址：m.xshbook.com|支持：↘完♂本♂神♂立占↙喜欢本站的朋友可以多多推荐给更多爱看书伙伴们！|⾸发免费看书搜：看书群kanshuqun.com",
+      "filterTag": "script"
+    },
+    "crawl": {
+      "timeoutMillis": 15000,
+      "minIntervalMillis": 800,
+      "maxIntervalMillis": 1600,
+      "maxRetries": 2,
+      "concurrency": 3
+    }
+  }
+}

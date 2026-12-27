@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "api": 1,
+  "rule": {
+    "id": "quanben5",
+    "name": "全本小说网",
+    "baseUrl": "https://quanben5.com/",
+    "needProxy": true,
+    "enabled": true,
+    "comment": "需要代理；已适配搜索参数 b 的动态加密与 JSONP 结果",
+    "search": {
+      "url": "@js:quanben5-search",
+      "method": "get",
+      "result": ".pic_txt_list",
+      "bookName": "h3 > a",
+      "author": "p.info > span"
+    },
+    "book": {
+      "url": "https://quanben5.com/n/(.*?)/",
+      "bookName": "h3 > span",
+      "author": "body > div.row > div > div:nth-child(1) > div.pic_txt_list > p:nth-child(3) > span",
+      "intro": "body > div.row > div > div:nth-child(1) > div.description",
+      "category": "body > div.row > div > div:nth-child(1) > div.pic_txt_list > p:nth-child(4) > span"
+    },
+    "toc": {
+      "url": "https://quanben5.com/n/%s/xiaoshuo.html",
+      "item": "ul > li > a"
+    },
+    "chapter": {
+      "title": ".content > h1",
+      "content": "#content",
+      "paragraphTagClosed": true,
+      "filterTxt": "\\(本章完\\)",
+      "filterTag": ""
+    },
+    "crawl": {
+      "timeoutMillis": 18000,
+      "minIntervalMillis": 3000,
+      "maxIntervalMillis": 5000,
+      "maxRetries": 2,
+      "concurrency": 1
+    }
+  }
+}

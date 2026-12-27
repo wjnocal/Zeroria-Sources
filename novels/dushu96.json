@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "api": 1,
+  "rule": {
+    "id": "dushu96",
+    "name": "96读书",
+    "baseUrl": "https://www.96dushu.com/",
+    "enabled": true,
+    "comment": "搜索关闭；已适配 Base64 正文和分页脚本，受保护时使用内置浏览器",
+    "search": {
+      "disabled": true,
+      "url": "https://www.96dushu.com/modules/article/search.php",
+      "method": "post",
+      "data": {
+        "searchkey": "%s"
+      },
+      "result": "#nr",
+      "bookName": "dd:nth-child(2) > h3 > a"
+    },
+    "book": {
+      "url": "https://www.96dushu.com/book/(.*?)/"
+    },
+    "toc": {
+      "item": "#chapterList > li > a"
+    },
+    "chapter": {
+      "title": "#mlfy_main_text > h1",
+      "content": "#content@java:base64.decode()",
+      "paragraphTagClosed": true,
+      "filterTxt": "\\((继续下一页|本章完)\\)|最⊥新⊥小⊥说⊥在⊥六⊥9⊥⊥书⊥⊥吧⊥⊥首⊥发！",
+      "filterTag": "",
+      "nextPage": "#readbg > div.mlfy_page > a:nth-child(4)",
+      "nextPageInJs": "//*[@id=\"readbg\"]/script[4]@js:r=r.match(/nextpage = \"(.*?)\"/)[1]"
+    },
+    "crawl": {
+      "timeoutMillis": 18000,
+      "minIntervalMillis": 3000,
+      "maxIntervalMillis": 5000,
+      "maxRetries": 2,
+      "concurrency": 1
+    }
+  }
+}

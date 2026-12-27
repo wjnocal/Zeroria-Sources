@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "api": 1,
+  "rule": {
+    "id": "xbiqugu",
+    "name": "香书小说",
+    "baseUrl": "http://www.ibiqugu.net/",
+    "enabled": true,
+    "comment": "默认书源",
+    "search": {
+      "url": "http://www.ibiqugu.net/modules/article/waps.php",
+      "method": "post",
+      "data": {
+        "searchkey": "%s"
+      },
+      "result": "#checkform > table > tbody > tr",
+      "bookName": "td.even > a",
+      "author": "td:nth-of-type(3)",
+      "latestChapter": "td.odd > a",
+      "lastUpdateTime": "td:nth-of-type(4)"
+    },
+    "book": {
+      "latestChapter": "#info > p:nth-child(5) > a",
+      "lastUpdateTime": "#info > p:nth-child(4)"
+    },
+    "toc": {
+      "item": "#list > dl > dd > a"
+    },
+    "chapter": {
+      "title": ".bookname > h1",
+      "content": "#content",
+      "paragraphTagClosed": false,
+      "filterTxt": "一秒记住【文学巴士&nbsp;】，精彩无弹窗免费阅读！|\\(www.xbiquge.la 新笔趣阁\\)，高速全文字在线阅读！|天才一秒记住本站地址：.+。手机版阅读网址：m.|手机用户请浏览阅读，更优质的阅读体验。|天才壹秒記住.+，為您提供精彩小說閱讀。|\\(本章完\\)",
+      "filterTag": "script, .readinline, .bottem, .ads"
+    },
+    "crawl": {
+      "timeoutMillis": 15000,
+      "minIntervalMillis": 450,
+      "maxIntervalMillis": 900,
+      "maxRetries": 2,
+      "concurrency": 4
+    }
+  }
+}

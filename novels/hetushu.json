@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "api": 1,
+  "rule": {
+    "id": "hetushu",
+    "name": "和图书",
+    "baseUrl": "https://www.hetushu.com/",
+    "enabled": true,
+    "mayRequireVerification": true,
+    "defaultSelected": false,
+    "comment": "直接访问官网，需验证时可用内置浏览器阅读",
+    "search": {
+      "url": "https://www.hetushu.com/search/?keyword=%s",
+      "method": "get",
+      "result": "dl#body > dd",
+      "bookName": "h4 > a",
+      "author": "h4 > span"
+    },
+    "book": {
+      "bookName": ".book_info > h2",
+      "author": ".book_info > div:nth-child(3) > a",
+      "intro": ".book_info .intro",
+      "category": ".book_info > div:nth-of-type(2)",
+      "latestChapter": "dl#dir > dd:last-of-type > a",
+      "url": "https?://(?:www\\.)?hetushu\\.com/book/(\\d+)/index\\.html"
+    },
+    "toc": {
+      "item": "dl#dir > dd > a"
+    },
+    "chapter": {
+      "title": "h2.h2",
+      "content": "#content",
+      "paragraphTagClosed": true,
+      "filterTxt": "和图书|hetushu\\.com|\\(本章完\\)",
+      "filterTag": "var, q, dfn, kbd, cite, tt, acronym, big, code, u, s, samp, bdo, strike"
+    },
+    "crawl": {
+      "timeoutMillis": 120000,
+      "minIntervalMillis": 200,
+      "maxIntervalMillis": 600,
+      "maxRetries": 2,
+      "concurrency": 2
+    }
+  }
+}

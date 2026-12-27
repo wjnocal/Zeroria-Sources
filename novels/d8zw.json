@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "api": 1,
+  "rule": {
+    "id": "d8zw",
+    "name": "第八中文网",
+    "baseUrl": "https://www.d8zw.com/",
+    "enabled": true,
+    "comment": "目录分页，每页 100 章，偶尔返回 502",
+    "search": {
+      "url": "https://www.d8zw.com/search.php?q=%s",
+      "method": "get",
+      "result": ".box.hot dl",
+      "bookName": "dd > h3 > a",
+      "author": "dd.book_other > span",
+      "status": "dd.book_other:nth-of-type(3)",
+      "lastUpdateTime": "dd.book_other:nth-of-type(4)",
+      "stripTitlePrefix": true
+    },
+    "book": {
+      "url": "https?://(?:www\\.)?d8zw\\.com/(\\d+/\\d+)(?:/|$)"
+    },
+    "toc": {
+      "url": "https://www.d8zw.com/%s/index_1.html",
+      "item": ".book_list2 > ul > li > a",
+      "nextPage": ".pagination li.page-item.active + li > a"
+    },
+    "chapter": {
+      "title": "h1",
+      "content": "article.font_max",
+      "paragraphTagClosed": false,
+      "filterTxt": "正在手打中，请稍等片刻|内容更新后，请重新刷新页面，即可获取最新更新！|请记住本书首发域名|天才一秒记住本站地址",
+      "filterTag": "script",
+      "timeoutMillis": 20000
+    },
+    "crawl": {
+      "timeoutMillis": 18000,
+      "minIntervalMillis": 500,
+      "maxIntervalMillis": 1200,
+      "maxRetries": 2,
+      "concurrency": 5
+    }
+  }
+}

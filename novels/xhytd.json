@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "api": 1,
+  "rule": {
+    "id": "xhytd",
+    "name": "黄易天地",
+    "baseUrl": "http://www.xhytd.com/",
+    "enabled": true,
+    "comment": "搜索关闭；非大陆 IP 可能较慢，可通过内置浏览器在线阅读",
+    "search": {
+      "disabled": true,
+      "url": "http://www.xhytd.com/search.html?name=%s",
+      "method": "get",
+      "result": "#main > div.novelslist2 > ul > li",
+      "bookName": "span.s2.wid > a"
+    },
+    "book": {},
+    "toc": {
+      "item": "#list > dl > dt:nth-of-type(2) ~ dd > a"
+    },
+    "chapter": {
+      "title": "h1",
+      "content": "#content",
+      "paragraphTagClosed": false,
+      "filterTxt": "",
+      "filterTag": "p, div"
+    },
+    "crawl": {
+      "timeoutMillis": 18000,
+      "minIntervalMillis": 3000,
+      "maxIntervalMillis": 5000,
+      "maxRetries": 2,
+      "concurrency": 1
+    }
+  }
+}

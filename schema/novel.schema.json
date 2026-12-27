@@ -1,0 +1,317 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Zeroria Sources · novel v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "api",
+    "rule"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "api": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "baseUrl",
+        "search",
+        "toc",
+        "chapter"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,47}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "baseUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "defaultSelected": {
+          "type": "boolean"
+        },
+        "mayRequireVerification": {
+          "type": "boolean"
+        },
+        "needProxy": {
+          "type": "boolean"
+        },
+        "comment": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "search": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {
+            "disabled": {
+              "type": "boolean"
+            },
+            "stripTitlePrefix": {
+              "type": "boolean"
+            },
+            "minIntervalMillis": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 60000
+            },
+            "url": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            "method": {
+              "type": "string",
+              "enum": [
+                "get",
+                "post"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "maxProperties": 24,
+              "propertyNames": {
+                "pattern": "^[a-zA-Z0-9_.-]{1,64}$"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "maxLength": 512
+              }
+            },
+            "result": {
+              "type": "string",
+              "maxLength": 512
+            },
+            "nextPage": {
+              "type": "string",
+              "maxLength": 512
+            },
+            "cookies": {
+              "type": "string",
+              "const": "waf_sc=''; HMACCOUNT=''"
+            },
+            "bookName": {
+              "type": "string",
+              "maxLength": 512
+            },
+            "author": {
+              "type": "string",
+              "maxLength": 512
+            },
+            "category": {
+              "type": "string",
+              "maxLength": 512
+            },
+            "latestChapter": {
+              "type": "string",
+              "maxLength": 512
+            },
+            "lastUpdateTime": {
+              "type": "string",
+              "maxLength": 512
+            },
+            "status": {
+              "type": "string",
+              "maxLength": 512
+            },
+            "timeoutMillis": {
+              "type": "integer",
+              "minimum": 1000,
+              "maximum": 120000
+            }
+          }
+        },
+        "book": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {
+            "url": {
+              "type": "string",
+              "maxLength": 2048
+            },
+            "intro": {
+              "type": "string",
+              "maxLength": 512
+            },
+            "bookName": {
+              "type": "string",
+              "maxLength": 512
+            },
+            "author": {
+              "type": "string",
+              "maxLength": 512
+            },
+            "category": {
+              "type": "string",
+              "maxLength": 512
+            },
+            "latestChapter": {
+              "type": "string",
+              "maxLength": 512
+            },
+            "lastUpdateTime": {
+              "type": "string",
+              "maxLength": 512
+            },
+            "status": {
+              "type": "string",
+              "maxLength": 512
+            },
+            "timeoutMillis": {
+              "type": "integer",
+              "minimum": 1000,
+              "maximum": 120000
+            }
+          }
+        },
+        "toc": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "item"
+          ],
+          "properties": {
+            "item": {
+              "type": "string",
+              "maxLength": 512,
+              "minLength": 1
+            },
+            "list": {
+              "type": "string",
+              "maxLength": 512
+            },
+            "url": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            "baseUri": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            "nextPage": {
+              "type": "string",
+              "maxLength": 512
+            },
+            "isDesc": {
+              "type": "boolean"
+            },
+            "timeoutMillis": {
+              "type": "integer",
+              "minimum": 1000,
+              "maximum": 120000
+            }
+          }
+        },
+        "chapter": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "content"
+          ],
+          "properties": {
+            "content": {
+              "type": "string",
+              "maxLength": 512,
+              "minLength": 1
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 512
+            },
+            "paragraphTagClosed": {
+              "type": "boolean"
+            },
+            "filterTxt": {
+              "type": "string",
+              "maxLength": 2048
+            },
+            "filterTag": {
+              "type": "string",
+              "maxLength": 512
+            },
+            "sameChapterOnly": {
+              "type": "boolean"
+            },
+            "nextPage": {
+              "type": "string",
+              "maxLength": 512
+            },
+            "nextChapterLink": {
+              "type": "string",
+              "maxLength": 2048
+            },
+            "nextPageInJs": {
+              "type": "string",
+              "enum": [
+                "keyboardRight",
+                "//*[@id=\"readbg\"]/script[4]@js:r=r.match(/nextpage = \"(.*?)\"/)[1]"
+              ]
+            },
+            "timeoutMillis": {
+              "type": "integer",
+              "minimum": 1000,
+              "maximum": 120000
+            }
+          }
+        },
+        "crawl": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {
+            "timeoutMillis": {
+              "type": "integer",
+              "minimum": 1000,
+              "maximum": 120000
+            },
+            "minIntervalMillis": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 60000
+            },
+            "maxIntervalMillis": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 60000
+            },
+            "maxRetries": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "concurrency": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            }
+          }
+        }
+      }
+    }
+  }
+}

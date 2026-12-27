@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "api": 1,
+  "rule": {
+    "id": "zeroxs",
+    "name": "零点小说",
+    "baseUrl": "https://www.0xs.net/",
+    "enabled": true,
+    "comment": "限流严重，过快会被替换为访问太频繁提示",
+    "search": {
+      "url": "https://www.0xs.net/search.html?kw=%s",
+      "method": "get",
+      "result": ".result_list > ul > li > .book",
+      "bookName": ".name > a",
+      "author": ".author",
+      "status": ".serial",
+      "category": ".type",
+      "nextPage": ".page > span > a:nth-child(2), .page > span > a:nth-child(3), .page > span > a:nth-child(4)"
+    },
+    "book": {
+      "url": "https://www.0xs.net/txt_1/(.*?).html"
+    },
+    "toc": {
+      "url": "https://www.0xs.net/la_1/%s.html",
+      "item": ".catalog > div > ul > li > a"
+    },
+    "chapter": {
+      "title": ".title > h1",
+      "content": ".content",
+      "paragraphTagClosed": true,
+      "filterTxt": "【[^】]+】小说免费阅读，请收藏[^【】]*【[^】]+】|本章未完，点击\\[下一页]继续阅读--|\\(本章完\\)",
+      "filterTag": "script",
+      "nextPage": "#next",
+      "nextChapterLink": "https://www\\.0xs\\.net/txt(?:_1)?/\\d+/\\d+\\.html"
+    },
+    "crawl": {
+      "timeoutMillis": 18000,
+      "minIntervalMillis": 30000,
+      "maxIntervalMillis": 33000,
+      "maxRetries": 2,
+      "concurrency": 1
+    }
+  }
+}

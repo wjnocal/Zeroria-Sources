@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "api": 1,
+  "rule": {
+    "id": "snxsw",
+    "name": "少年小说网",
+    "baseUrl": "https://www.snxsw.com/",
+    "enabled": true,
+    "comment": "搜索间隔约 20 秒，目录分页倒序，正文分段编码",
+    "search": {
+      "url": "https://www.snxsw.com/search.html",
+      "method": "post",
+      "data": {
+        "submit": "搜索",
+        "s": "%s"
+      },
+      "result": "ul.txt-list > li",
+      "bookName": "span.s2 > a",
+      "author": "span.s3 > a",
+      "category": "span.s1",
+      "latestChapter": "span.s4 > a",
+      "lastUpdateTime": "span.s5",
+      "minIntervalMillis": 20000,
+      "timeoutMillis": 60000
+    },
+    "book": {
+      "url": "https?://(?:www\\.)?snxsw\\.com/book/(\\d+)(?:/|$)"
+    },
+    "toc": {
+      "url": "https://www.snxsw.com/index/%s/1/",
+      "list": "ul.section-list",
+      "item": "ul.section-list > li > a",
+      "nextPage": "select > option",
+      "isDesc": true,
+      "baseUri": "https://www.snxsw.com/book_%s/"
+    },
+    "chapter": {
+      "title": "div.word_read > h3",
+      "content": "div.word_read@java:writelnBase64",
+      "paragraphTagClosed": true,
+      "filterTxt": "请勿开启浏览器阅读模式，否则将导致章节内容缺失及无法阅读下一章。|\\(本章完\\)",
+      "filterTag": "script",
+      "nextPage": "div.read_btn > a:contains(下一章), a:contains(下一页)",
+      "sameChapterOnly": true
+    },
+    "crawl": {
+      "timeoutMillis": 18000,
+      "minIntervalMillis": 400,
+      "maxIntervalMillis": 1000,
+      "maxRetries": 2,
+      "concurrency": 3
+    }
+  }
+}

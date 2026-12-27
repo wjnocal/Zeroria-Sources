@@ -1,0 +1,18 @@
+# No signing material belongs here. public.pem is the verification key.
+*.key
+*.pem
+!public.pem
+*.pfx
+*.p12
+*.jks
+*.keystore
+*.der
+*.crt
+.env*
+*.tmp
+*.apk
+*.aab
+*.ipa
+*.hap
+__pycache__/
+.DS_Store

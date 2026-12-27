@@ -1,0 +1,15 @@
+Zeroria Sources
+Copyright (c) 2026 wjnocal
+SPDX-License-Identifier: AGPL-3.0-only
+
+本仓库从 Zeroria Android 4.223 的小说书源配置拆分，增加独立的单源版本、索引、签名协议和审核工具。初始拆分日期为 2026-12-28。贡献者保留各自贡献的权利。
+https://github.com/wjnocal/Zeroria-Android/blob/a920437ed79345b583bd2cb23755bbada6330e9f/app/src/main/assets/online_sources.json
+https://github.com/wjnocal/Zeroria-Android/blob/a920437ed79345b583bd2cb23755bbada6330e9f/NOTICE
+
+部分在线书源规则参考并适配自 freeok/so-novel（GNU AGPL v3）。Android 原项目于 2026-10-07 对照 76150db 更新部分规则，后续还调整了站点、选择器、请求间隔、模板处理和移动端兼容性。2026-12-28 核对上游 88de8b6 的目录。本站的规则使用 Zeroria 自有格式，部分站点依赖客户端内置适配器。
+https://github.com/freeok/so-novel/tree/76150dbd2827b4de97cde83cffb3ee367bc9be3a/bundle/rules
+https://github.com/freeok/so-novel/tree/88de8b63d350c53f47a6f26f6af98a8c8304caa7/bundle/rules
+https://github.com/freeok/so-novel/blob/88de8b63d350c53f47a6f26f6af98a8c8304caa7/LICENSE
+
+完整许可见 LICENSE。来源和品牌标识请遵循原项目 NOTICE 的第 7 条补充声明，不得暗示官方认可。网站、内容及商标的权利属于各自权利人。本仓库不含小说正文或下载工具。源码及变更记录见以下仓库。
+https://github.com/wjnocal/Zeroria-Sources

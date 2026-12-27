@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "api": 1,
+  "rule": {
+    "id": "linovelib",
+    "name": "哔哩轻小说",
+    "baseUrl": "https://www.linovelib.com/",
+    "enabled": true,
+    "mayRequireVerification": true,
+    "defaultSelected": false,
+    "comment": "可能需要网页验证，受限时可用内置浏览器阅读",
+    "search": {
+      "url": "https://www.linovelib.com/S6/",
+      "method": "post",
+      "data": {
+        "searchkey": "%s"
+      },
+      "result": "div.search-result-list",
+      "bookName": "h2.tit > a",
+      "author": ".bookinfo a",
+      "timeoutMillis": 60000
+    },
+    "book": {
+      "url": "https?://(?:www\\.)?linovelib\\.com/novel/(\\d+)\\.html",
+      "timeoutMillis": 60000
+    },
+    "toc": {
+      "url": "https://www.linovelib.com/novel/%s/catalog",
+      "item": "ul.chapter-list > li > a",
+      "timeoutMillis": 90000
+    },
+    "chapter": {
+      "title": "h1",
+      "content": "#mlfy_main_text",
+      "paragraphTagClosed": true,
+      "filterTxt": "请勿开启浏览器阅读模式|\\(本章完\\)|哔哩轻小说",
+      "filterTag": "script",
+      "timeoutMillis": 90000
+    },
+    "crawl": {
+      "timeoutMillis": 18000,
+      "minIntervalMillis": 400,
+      "maxIntervalMillis": 1000,
+      "maxRetries": 2,
+      "concurrency": 2
+    }
+  }
+}

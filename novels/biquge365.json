@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "api": 1,
+  "rule": {
+    "id": "biquge365",
+    "name": "笔趣阁365",
+    "baseUrl": "https://www.biquge365.net/",
+    "enabled": true,
+    "comment": "搜索间隔建议 15 秒",
+    "search": {
+      "url": "https://www.biquge365.net/s.php",
+      "method": "post",
+      "minIntervalMillis": 15000,
+      "data": {
+        "type": "articlename",
+        "s": "%s"
+      },
+      "result": "body > div.menu > div > ul > li",
+      "bookName": "span.name > a",
+      "author": "span.zuo > a",
+      "category": "span.lei > a",
+      "latestChapter": "span.jie > a",
+      "lastUpdateTime": "span.time"
+    },
+    "book": {
+      "url": "https://www.biquge365.net/book/(.*?)/",
+      "lastUpdateTime": "body > div.menu > div.right > div:nth-child(1) > div > div.xinxi > span:nth-child(7)"
+    },
+    "toc": {
+      "url": "https://www.biquge365.net/newbook/%s/",
+      "item": "body > div.menu > div.border > ul > li > a"
+    },
+    "chapter": {
+      "title": "#neirong > h1",
+      "content": "#txt",
+      "paragraphTagClosed": false,
+      "filterTxt": "",
+      "filterTag": "p, script"
+    },
+    "crawl": {
+      "timeoutMillis": 18000,
+      "minIntervalMillis": 500,
+      "maxIntervalMillis": 1200,
+      "maxRetries": 2,
+      "concurrency": 3
+    }
+  }
+}

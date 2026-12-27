@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "api": 1,
+  "rule": {
+    "id": "xszj",
+    "name": "小说之家",
+    "baseUrl": "https://xszj.org/",
+    "enabled": true,
+    "comment": "不支持搜索，可粘贴详情页 URL 下载；章节可能限流",
+    "search": {
+      "disabled": true
+    },
+    "book": {
+      "url": "https://xszj.org/b/(\\d+)"
+    },
+    "toc": {
+      "url": "https://xszj.org/b/%s/cs/1",
+      "item": "#content_1 > a",
+      "nextPage": "#indexselect > option"
+    },
+    "chapter": {
+      "title": "#wrapper > article > h1",
+      "content": "#booktxt",
+      "paragraphTagClosed": true,
+      "filterTag": "script",
+      "nextPage": "#wrapper > article > div.bottem1 > a:nth-child(3)",
+      "filterTxt": "\\(本章完\\)|小说之家为广大书友们提供好看的网络小说全文免费在线阅读，如果您喜欢本站，请分享给更多的书友们！|如果您觉得《.+》小说很精彩的话，请粘贴以下网址分享给您的好友，谢谢支持！|（本书网址：.*?）"
+    },
+    "crawl": {
+      "timeoutMillis": 18000,
+      "minIntervalMillis": 2000,
+      "maxIntervalMillis": 3600,
+      "maxRetries": 2,
+      "concurrency": 2
+    }
+  }
+}
