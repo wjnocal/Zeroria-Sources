@@ -1,12 +1,12 @@
 {
-  "version": 1,
+  "version": 2,
   "api": 1,
   "rule": {
     "id": "shuhaige",
     "name": "书海阁小说网",
     "baseUrl": "https://www.shuhaige.net/",
     "enabled": true,
-    "comment": "部分书源正文段落顺序错乱的书在这里可能正常；搜索爬取过快会丢包",
+    "comment": "搜索间隔至少 2 秒。站点有时会中断连接，遇到握手失败可稍后重试。",
     "search": {
       "url": "https://www.shuhaige.net/search.html",
       "method": "post",
@@ -22,7 +22,8 @@
       "latestChapter": "dd:nth-child(5) > a",
       "lastUpdateTime": "dd:nth-child(5) > span",
       "status": "dd:nth-child(3) > span:nth-child(2)",
-      "nextPage": "#pagelink > a:not(.pgroup):not(.ngroup)"
+      "nextPage": "#pagelink > a:not(.pgroup):not(.ngroup)",
+      "minIntervalMillis": 2000
     },
     "book": {
       "intro": "#intro > p:nth-child(1)"
