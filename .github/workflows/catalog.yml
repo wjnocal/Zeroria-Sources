@@ -1,0 +1,54 @@
+name: Validate source catalog
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: trusted
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: proposed
+          persist-credentials: false
+      - name: Generate proposed index without signing credentials
+        run: |
+          python3 trusted/tools/catalog.py --root proposed preview \
+            --base trusted/index.json --output "$RUNNER_TEMP/index.json"
+          echo "### Proposed catalog changes" >> "$GITHUB_STEP_SUMMARY"
+          echo '~~~diff' >> "$GITHUB_STEP_SUMMARY"
+          diff -u trusted/index.json "$RUNNER_TEMP/index.json" >> "$GITHUB_STEP_SUMMARY" || test "$?" = 1
+          echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+          echo "Review and sign the generated index locally before merging." >> "$GITHUB_STEP_SUMMARY"
+
+  verify:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify published catalog, rule hashes, signature and monotonic versions
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [[ "$BEFORE" =~ ^[a-f0-9]{40}$ && "$BEFORE" != 0000000000000000000000000000000000000000 ]]; then
+            git show "$BEFORE:index.json" > "$RUNNER_TEMP/before.json"
+            python3 tools/catalog.py verify --base "$RUNNER_TEMP/before.json"
+          else
+            python3 tools/catalog.py verify
+          fi
+          python3 -m unittest discover -s tests -v

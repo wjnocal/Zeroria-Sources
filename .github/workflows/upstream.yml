@@ -1,0 +1,27 @@
+name: Review upstream changes
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: publisher
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: freeok/so-novel
+          ref: main
+          fetch-depth: 0
+          sparse-checkout: bundle/rules
+          path: upstream
+          persist-credentials: false
+      - name: Report changes without importing or executing upstream code
+        run: python3 publisher/tools/upstream.py upstream >> "$GITHUB_STEP_SUMMARY"
