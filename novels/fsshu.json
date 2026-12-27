@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "api": 1,
   "rule": {
     "id": "fsshu",
@@ -18,7 +18,7 @@
       "stripTitlePrefix": true
     },
     "book": {
-      "url": "https?://(?:www\\.)?fsshu\\.com/biquge/(\\d+/\\d+)(?:/|$)"
+      "url": "https?://(?:www\\.)?fsshu\\.com/biquge/(\\d+[_/]\\d+)(?:/|$)"
     },
     "toc": {
       "url": "https://www.fsshu.com/biquge/%s/index_1.html",
@@ -30,9 +30,9 @@
       "title": "h1",
       "content": "article.font_max",
       "paragraphTagClosed": false,
-      "filterTxt": "第\\(\\d+/\\d+\\)页|正在手打中，请稍等片刻|内容更新后，请重新刷新页面，即可获取最新更新！",
+      "filterTxt": "正在手打中，请稍等片刻|内容更新后，请重新刷新页面，即可获取最新更新！|第\\s*[(（]\\s*\\d+\\s*/\\s*\\d+\\s*[)）]\\s*页",
       "filterTag": "script",
-      "nextPage": "#next1, a:contains(下一页)",
+      "nextPage": "#next1, a:contains(下一页), a:contains(继续阅读)",
       "sameChapterOnly": true
     },
     "crawl": {

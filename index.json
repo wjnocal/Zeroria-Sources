@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 3,
+  "revision": 4,
   "novels": [
     {
       "id": "fanqie",
@@ -201,9 +201,9 @@
     {
       "id": "fsshu",
       "name": "笔趣屋",
-      "version": 1,
+      "version": 2,
       "api": 1,
-      "sha256": "3ffa3c87022f07d06028aa47483f92e3cdccb170ba4591349fee3ca74eae020b"
+      "sha256": "7a97b23e6dd497ffc5255e3b24e26f9df59dad98a79c04496f6b9af27b142569"
     },
     {
       "id": "xbiqugecc",
