@@ -14,6 +14,16 @@ Zeroria 的公开小说书源仓库。网站调整搜索地址、目录结构、
 
 iOS 与 HarmonyOS 的接入方可使用相同的索引、稳定 ID、版本和验签公钥。是否已实现更新入口取决于各客户端的版本。详见[接入协议与验收清单](docs/protocol.md)。
 
+## 为三端准备离线规则
+
+先核对客户端内置公钥的 SPKI DER 指纹，再在受信任的仓库副本中运行 [导出工具](tools/export_bundle.py)。目标目录应为新目录。
+
+```sh
+python3 tools/export_bundle.py ../zeroria-offline
+```
+
+工具验签并复核 32 条初始规则及后续新增项的摘要。输出包含原始索引 `source_versions.json`、原始签名 `source_versions.sig` 和按索引顺序汇总的 `online_sources.json`。第三个文件只供构建内置资源使用，客户端在线更新仍按单源文件的原始字节校验。工具会显示公钥指纹，不会向任何项目写入公钥。遇到不支持的规则能力级别时会停止导出。
+
 ## 贡献一条规则
 
 1. 在 `novels/` 下修改站点对应的 JSON。文件名必须等于 `rule.id` 加 `.json`。不要更换已发布的 ID。用户可能以它保存书籍来源和选择偏好。
