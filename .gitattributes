@@ -3,3 +3,6 @@
 novels/*.json -text
 index.json -text
 index.sig -text
+comics/v1/index.json -text
+comics/v1/index.sig -text
+comics/v1/rules/*.json -text

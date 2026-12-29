@@ -1,0 +1,366 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Zeroria Sources · comicRule v1",
+  "description": "Structural checks only. Also run the publisher to check templates, hosts and selectors.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "api",
+    "version",
+    "id",
+    "adapter",
+    "label",
+    "origin",
+    "capabilities",
+    "search",
+    "details",
+    "chapters",
+    "pages"
+  ],
+  "properties": {
+    "kind": {
+      "type": "string",
+      "const": "comicRule"
+    },
+    "api": {
+      "type": "integer",
+      "const": 1
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,47}$",
+      "not": {
+        "enum": [
+          "bangumi",
+          "kavita",
+          "komga",
+          "mangadex",
+          "ndl",
+          "peppercarrot",
+          "pixiv",
+          "xkcd"
+        ]
+      }
+    },
+    "adapter": {
+      "type": "string",
+      "enum": [
+        "jsonV1",
+        "htmlV1"
+      ]
+    },
+    "label": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 16,
+      "propertyNames": {
+        "pattern": "^[A-Za-z][A-Za-z0-9-]{0,23}$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      }
+    },
+    "origin": {
+      "type": "string",
+      "maxLength": 256,
+      "pattern": "^https://(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z][a-z0-9-]{0,61}[a-z0-9]$"
+    },
+    "imageHosts": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 12,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 253,
+        "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z][a-z0-9-]{0,61}[a-z0-9]$"
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "search",
+          "details",
+          "chapters",
+          "read"
+        ]
+      }
+    },
+    "idSchema": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,32}$"
+    },
+    "minIntervalMs": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 5000
+    },
+    "probePath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^/.*$"
+    },
+    "search": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "items",
+        "fields"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^/.*$"
+        },
+        "items": {
+          "type": "string",
+          "maxLength": 192
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "title"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 192
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 192
+            },
+            "zhTitle": {
+              "type": "string",
+              "maxLength": 192
+            },
+            "author": {
+              "type": "string",
+              "maxLength": 192
+            },
+            "description": {
+              "type": "string",
+              "maxLength": 192
+            },
+            "zhSummary": {
+              "type": "string",
+              "maxLength": 192
+            },
+            "cover": {
+              "type": "string",
+              "maxLength": 192
+            },
+            "web": {
+              "type": "string",
+              "maxLength": 192
+            },
+            "language": {
+              "type": "string",
+              "maxLength": 192
+            },
+            "year": {
+              "type": "string",
+              "maxLength": 192
+            }
+          }
+        },
+        "pageSize": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "firstPage": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "next": {
+          "type": "string",
+          "maxLength": 192,
+          "minLength": 1
+        }
+      }
+    },
+    "details": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "fields"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^/.*$"
+        },
+        "items": {
+          "type": "string",
+          "maxLength": 192
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 192
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 192
+            },
+            "zhTitle": {
+              "type": "string",
+              "maxLength": 192
+            },
+            "author": {
+              "type": "string",
+              "maxLength": 192
+            },
+            "description": {
+              "type": "string",
+              "maxLength": 192
+            },
+            "zhSummary": {
+              "type": "string",
+              "maxLength": 192
+            },
+            "cover": {
+              "type": "string",
+              "maxLength": 192
+            },
+            "web": {
+              "type": "string",
+              "maxLength": 192
+            },
+            "language": {
+              "type": "string",
+              "maxLength": 192
+            },
+            "year": {
+              "type": "string",
+              "maxLength": 192
+            }
+          }
+        }
+      }
+    },
+    "chapters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "items",
+        "fields"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^/.*$"
+        },
+        "items": {
+          "type": "string",
+          "maxLength": 192
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "title"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 192
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 192
+            },
+            "number": {
+              "type": "string",
+              "maxLength": 192
+            },
+            "volume": {
+              "type": "string",
+              "maxLength": 192
+            },
+            "group": {
+              "type": "string",
+              "maxLength": 192
+            },
+            "language": {
+              "type": "string",
+              "maxLength": 192
+            },
+            "pageCount": {
+              "type": "string",
+              "maxLength": 192
+            }
+          }
+        }
+      }
+    },
+    "pages": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "items",
+        "fields"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^/.*$"
+        },
+        "items": {
+          "type": "string",
+          "maxLength": 192
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "maxLength": 192
+            }
+          }
+        }
+      }
+    }
+  }
+}

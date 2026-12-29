@@ -1,14 +1,56 @@
 # Zeroria Sources
 
-Zeroria 的公开小说书源仓库。网站调整搜索地址、目录结构、正文选择器、网页布局或请求间隔后，维护者可以单独发布规则。支持本协议的客户端只需获取变更的文件。
+Zeroria 的小说书源仓库和漫画源发布工具。网站调整搜索地址、目录结构、正文选择器、网页布局或请求间隔后，维护者可以单独发布规则。支持本协议的客户端只需获取变更的文件。
 
 - [已发布索引](index.json) · [规则目录](novels) · [索引签名](index.sig) · [验签公钥](public.pem)
 - [跨平台接入协议](docs/protocol.md) · [索引格式](schema/index.schema.json) · [单源格式](schema/novel.schema.json)
 - [Android 客户端](https://github.com/wjnocal/Zeroria-Android) · [浏览器类型测试样本](tests/browser-profile.json)
 
-首批目录由 Zeroria Android 4.223 的 32 项内置配置导出。其中 31 个普通小说源按客户端能力更新，番茄使用固定的内置适配器。漫画、账户、令牌、下载文件和用户数据均不随仓库分发。
+首批目录由 Zeroria Android 4.223 的 32 项内置配置导出。其中 31 个普通小说源按客户端能力更新，番茄使用固定的内置适配器。漫画目录单独维护。账号、令牌、漫画图片、下载文件和用户数据均不随仓库分发。
 
-## 在客户端使用
+## 漫画源热更新
+
+[三端协议与验收](docs/comics-v1.md) · [索引格式](schema/comic-index.schema.json) · [规则格式](schema/comic-rule.schema.json) · [发布工具](tools/comics.py)
+
+Android 4.250 在「漫画书架 → ⋯ → 漫画源管理 → 漫画源更新与导入」检查官方更新。官方漫画目录为 `comics/v1/`，与根目录的小说索引各自计数。首次发布前目录可以不存在，已有的本地源与用户订阅仍可使用。空索引无效。内置原生来源的登录、解析器和新协议仍随客户端更新。
+
+### 本地验证
+
+需要 Python 3.9 及以上和 OpenSSL。以下命令在仓库根目录执行，不连接外站，也不需要正式私钥。示例输出路径必须尚不存在。
+
+```sh
+python3 tools/comics.py verify --allow-unpublished
+python3 -m unittest discover -s tests -v
+python3 tests/comic_vectors.py ../comic-test-vectors
+python3 tools/comics.py --root ../comic-test-vectors/v2 verify --base ../comic-test-vectors/v1
+```
+
+最后两条用于跨端联调。生成器使用临时测试密钥和保留的 `.example` 域名，提供三批签名目录、导入包、模拟响应和预期结果。测试私钥在运行结束时销毁。请勿发布测试目录、复制测试公钥到正式客户端或将样例当成可用站点。
+
+### 维护和签名
+
+1. 在仓库外的独立输入目录放置审核过的多作品来源，每个文件命名为 `<id>.json`。只需提供有变化的来源。仅支持声明式 `jsonV1` 和 `htmlV1`，确认有权分发，逐站核对搜索、详情、章节与图片域名。避免写入任何用户数据或凭据。
+2. 先预览差异。已发布规则的原始字节改变时须提高 `version`。保持作品和章节 ID 的取值方式稳定。修复错误时也应以更高版本重新发布。未列出的来源原样保留。域名或权限扩大须经用户确认。
+3. 核对 [SPKI 指纹](docs/comics-v1.md#验签与加载) 和预览结果后，在可信环境中签名。私钥放在仓库和输入目录之外，限制为仅所有者可读。下方路径均为占位示例。工具不执行 Git 或联网操作。
+
+```sh
+python3 tools/comics.py preview --input ../reviewed-comics --output ../comic-preview.json
+python3 tools/comics.py build --input ../reviewed-comics --key /path/outside/repo/sources-private.pem --output ../comic-candidate
+python3 tools/comics.py --root ../comic-candidate verify --base .
+cmp ../comic-preview.json ../comic-candidate/comics/v1/index.json
+```
+
+生成器会先验签已发布目录，再合并新规则、递增漫画批次、签名并复核。候选目录包含验签用的公钥副本和完整的 `comics/v1/`。最终审核时应将候选目录的整个 `comics/v1/` 作为一组替换，不能混入过期文件、改写原始字节或替换根公钥。合入前使用旧版可信仓库作为 `verify --base` 的基准。CI 只校验，不持有签名密钥。
+
+若需单文件离线导入或 HTTPS 订阅，可用下列命令将完整目录导出为 `signedComics`。官方更新读取签名索引和分开的规则文件。用户订阅读取单文件包，两者的信任记录独立。包体编码后超过 2 MiB 时导出会停止。
+
+```sh
+python3 tools/comics.py --root ../comic-candidate export --output ../comic-subscription.json
+```
+
+## 小说书源的使用与维护
+
+### 在客户端使用
 
 支持应用内更新的 Android 版本可在小说书源管理页检查更新。旧版需要先升级到支持此协议的客户端。首次启动和无网络时可以使用内置规则。规则发布并不保证目标网站始终可访问。
 
@@ -16,7 +58,7 @@ Zeroria 的公开小说书源仓库。网站调整搜索地址、目录结构、
 
 iOS 与 HarmonyOS 的接入方可使用相同的索引、稳定 ID、版本和验签公钥。是否已实现更新入口取决于各客户端的版本。详见[接入协议与验收清单](docs/protocol.md)。
 
-## 为三端准备离线规则
+### 为三端准备离线规则
 
 先核对客户端内置公钥的 SPKI DER 指纹，再在受信任的仓库副本中运行 [导出工具](tools/export_bundle.py)。目标目录应为新目录。
 
@@ -28,7 +70,7 @@ python3 tools/export_bundle.py ../zeroria-offline
 
 工具验签并复核 32 条初始规则及后续新增项的摘要。输出包含原始索引 `source_versions.json`、原始签名 `source_versions.sig` 和按索引顺序汇总的 `online_sources.json`。第三个文件只供构建内置资源使用，客户端在线更新仍按单源文件的原始字节校验。工具会显示公钥指纹，不会向任何项目写入公钥。遇到不支持的规则能力级别时会停止导出。
 
-## 贡献一条规则
+### 贡献一条规则
 
 1. 在 `novels/` 下修改站点对应的 JSON。文件名必须等于 `rule.id` 加 `.json`。不要更换已发布的 ID。用户可能以它保存书籍来源和选择偏好。
 2. 修改后将文件顶层 `version` 加一。新增源从 1 开始，按所需能力选择最低的 `api`。首次使用 `rule.browserProfile` 时设为 2。普通规则可继续使用 1，已发布的 API 2 规则不得降级。新增站点使用 HTTPS。不再维护的站点把 `rule.enabled` 设为 `false` 并更新版本，保留原 ID。
@@ -37,7 +79,7 @@ python3 tools/export_bundle.py ../zeroria-offline
 
 新能力需先更新发布工具和验证流程，再单独提交使用新能力的规则，以便基准分支工具能识别新字段。维护者需在合入主分支前确认来源、许可、网站访问约束、模板安全及跨端兼容性。仅合入已完成签名的目录，避免在主分支留下未签名的中间状态。
 
-## 本地验证与发布
+### 本地验证与发布
 
 需要 Python 3.9 或更新版本和 OpenSSL。Python 工具只使用标准库。首次使用时，请从可信渠道核对公钥。验证已发布的目录及运行离线回归测试可执行以下命令。
 
@@ -59,7 +101,7 @@ python3 -m unittest discover -s tests -v
 
 如果某条规则有误，请将上一版可用内容复制回来，保持已发布的最高 `api`，使用更高的规则版本和索引批次重新签名发布。直接回退已发布的版本号会被客户端拒绝。
 
-## 上游变更跟踪
+### 上游变更跟踪
 
 [Review upstream changes](.github/workflows/upstream.yml) 每周一 UTC 03:17 比较 [freeok/so-novel](https://github.com/freeok/so-novel) 与[已审核基准](https://github.com/freeok/so-novel/tree/88de8b63d350c53f47a6f26f6af98a8c8304caa7/bundle/rules)，也可在 Actions 中手动运行。任务摘要列出新增、移除、变更的规则和涉及的 Java 文件。工作流只有读取权限，不运行上游程序、不自动导入或签名。完成审核后再更新 [tools/upstream.py](tools/upstream.py) 中的基准。
 

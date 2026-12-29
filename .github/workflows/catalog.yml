@@ -32,6 +32,16 @@ jobs:
           diff -u trusted/index.json "$RUNNER_TEMP/index.json" >> "$GITHUB_STEP_SUMMARY" || test "$?" = 1
           echo '~~~' >> "$GITHUB_STEP_SUMMARY"
           echo "Review and sign the generated index locally before merging." >> "$GITHUB_STEP_SUMMARY"
+      - name: Check optional comic catalog against the trusted base
+        run: |
+          if [[ -f trusted/tools/comics.py ]]; then
+            python3 trusted/tools/comics.py --root proposed verify --allow-unpublished --base trusted
+          else
+            # Bootstrap the verifier separately, before accepting any comic data.
+            test ! -e proposed/comics
+            test ! -L proposed/comics
+            cmp trusted/public.pem proposed/public.pem
+          fi
 
   verify:
     if: github.event_name != 'pull_request'
@@ -45,10 +55,14 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
         run: |
+          comics_args=()
           if [[ "$BEFORE" =~ ^[a-f0-9]{40}$ && "$BEFORE" != 0000000000000000000000000000000000000000 ]]; then
             git show "$BEFORE:index.json" > "$RUNNER_TEMP/before.json"
             python3 tools/catalog.py verify --base "$RUNNER_TEMP/before.json"
+            git worktree add --detach "$RUNNER_TEMP/previous" "$BEFORE"
+            comics_args=(--base "$RUNNER_TEMP/previous")
           else
             python3 tools/catalog.py verify
           fi
+          python3 tools/comics.py verify --allow-unpublished "${comics_args[@]}"
           python3 -m unittest discover -s tests -v
