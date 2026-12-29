@@ -11,5 +11,9 @@ https://github.com/freeok/so-novel/tree/76150dbd2827b4de97cde83cffb3ee367bc9be3a
 https://github.com/freeok/so-novel/tree/88de8b63d350c53f47a6f26f6af98a8c8304caa7/bundle/rules
 https://github.com/freeok/so-novel/blob/88de8b63d350c53f47a6f26f6af98a8c8304caa7/LICENSE
 
+首批漫画站的页面结构与字段选择参考了 handahao666-boop/venera_comic_source 中的公开站点适配。Zeroria 使用声明式 HTML 映射，仓库中不分发第三方脚本、漫画页面或图片。站点名称仅用于识别规则的访问目标。
+https://github.com/handahao666-boop/venera_comic_source/blob/main/dongman_la_fixed_v101.js
+https://github.com/handahao666-boop/venera_comic_source/blob/main/ffppt.js
+
 完整许可见 LICENSE。来源和品牌标识请遵循原项目 NOTICE 的第 7 条补充声明，不得暗示官方认可。网站、内容及商标的权利属于各自权利人。本仓库不含小说正文或下载工具。源码及变更记录见以下仓库。
 https://github.com/wjnocal/Zeroria-Sources

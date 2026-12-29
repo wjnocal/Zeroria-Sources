@@ -1,0 +1,21 @@
+{
+  "kind": "comics",
+  "schema": 1,
+  "revision": 1,
+  "entries": [
+    {
+      "id": "dongman_la_zh",
+      "version": 1,
+      "api": 1,
+      "adapter": "htmlV1",
+      "sha256": "a32fbb4db3566c01c1d0d3595af894a907bf722217a0909afd784d0d4b50ef59"
+    },
+    {
+      "id": "ffppt_zh",
+      "version": 2,
+      "api": 1,
+      "adapter": "htmlV1",
+      "sha256": "a94a67a263d23c3f41ee857a80f6807b36d47870464d096731c81d4b90a5fb49"
+    }
+  ]
+}

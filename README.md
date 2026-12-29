@@ -1,8 +1,8 @@
 # Zeroria Sources
 
-Zeroria 的小说书源仓库和漫画源发布工具。网站调整搜索地址、目录结构、正文选择器、网页布局或请求间隔后，维护者可以单独发布规则。支持本协议的客户端只需获取变更的文件。
+Zeroria 的小说书源和漫画源仓库。网站调整搜索地址、目录结构、正文选择器、网页布局或请求间隔后，维护者可以单独发布规则。支持本协议的客户端只需获取变更的文件。
 
-- [已发布索引](index.json) · [规则目录](novels) · [索引签名](index.sig) · [验签公钥](public.pem)
+- [小说索引](index.json) · [小说规则](novels) · [小说索引签名](index.sig) · [验签公钥](public.pem)
 - [跨平台接入协议](docs/protocol.md) · [索引格式](schema/index.schema.json) · [单源格式](schema/novel.schema.json)
 - [Android 客户端](https://github.com/wjnocal/Zeroria-Android) · [浏览器类型测试样本](tests/browser-profile.json)
 
@@ -12,14 +12,27 @@ Zeroria 的小说书源仓库和漫画源发布工具。网站调整搜索地址
 
 [三端协议与验收](docs/comics-v1.md) · [索引格式](schema/comic-index.schema.json) · [规则格式](schema/comic-rule.schema.json) · [发布工具](tools/comics.py)
 
-Android 4.250 在「漫画书架 → ⋯ → 漫画源管理 → 漫画源更新与导入」检查官方更新。官方漫画目录为 `comics/v1/`，与根目录的小说索引各自计数。首次发布前目录可以不存在，已有的本地源与用户订阅仍可使用。空索引无效。内置原生来源的登录、解析器和新协议仍随客户端更新。
+[漫画索引](comics/v1/index.json) · [签名](comics/v1/index.sig) · [按摘要存放的规则](comics/v1/rules)
+
+在 Android 4.250 打开「漫画书架 → ⋯ → 漫画源管理 → 漫画源更新与导入 → 检查官方更新」。首次添加时，核对域名并勾选需要的来源，点「应用更新」。自动检查和自动安装默认关闭。
+
+| 首批多作品来源 | 规则版本 | 可用范围 |
+| --- | --- | --- |
+| 动漫啦 | 1 | 书名搜索、作品详情、目录和在线阅读。部分作品缺少可读章节。 |
+| 飞翔漫画 | 2 | 搜索首页、作品详情、目录和在线阅读。搜索翻页依赖站点动态编号。 |
+
+两条规则均不提供离线下载。站点的可访问性及可读章节可能变化。仅访问有权阅读的内容，来源与参考见 [NOTICE](NOTICE)。
+
+本地导入与官方目录是独立来源。同名规则不会接管已有收藏和进度，请保留原来源。若 VPN 的 Fake-IP 模式导致官方源提示「域名指向非公网地址」，可为应用改用直连或真实 DNS。4.250 的虚拟地址兼容选项仅适用于手动导入的本地规则。
+
+漫画目录为 `comics/v1/`，与根目录的小说索引各自计数。内置原生来源的登录、解析器和新协议仍随客户端更新。
 
 ### 本地验证
 
 需要 Python 3.9 及以上和 OpenSSL。以下命令在仓库根目录执行，不连接外站，也不需要正式私钥。示例输出路径必须尚不存在。
 
 ```sh
-python3 tools/comics.py verify --allow-unpublished
+python3 tools/comics.py verify
 python3 -m unittest discover -s tests -v
 python3 tests/comic_vectors.py ../comic-test-vectors
 python3 tools/comics.py --root ../comic-test-vectors/v2 verify --base ../comic-test-vectors/v1
