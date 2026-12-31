@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "api": 1,
+  "rule": {
+    "id": "lnovel",
+    "name": "轻小说百科",
+    "baseUrl": "https://lnovel.org/",
+    "enabled": true,
+    "defaultSelected": false,
+    "comment": "粘贴 lnovel.org 作品详情链接，仅支持公开网页。",
+    "search": {
+      "disabled": true
+    },
+    "book": {
+      "bookName": "main h1",
+      "author": "dt:contains(作者) + dd",
+      "intro": "meta[name=description]"
+    },
+    "toc": {
+      "item": "#volumes .accordion-item .list-group a[href*=chapters-]"
+    },
+    "chapter": {
+      "title": "main h1",
+      "content": "#chaptersShowContent",
+      "filterTag": "script, style, rt, rp",
+      "paragraphTagClosed": true
+    },
+    "crawl": {
+      "timeoutMillis": 20000,
+      "minIntervalMillis": 1600,
+      "maxIntervalMillis": 2400,
+      "maxRetries": 1,
+      "concurrency": 1
+    }
+  }
+}

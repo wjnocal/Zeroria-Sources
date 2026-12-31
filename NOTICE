@@ -11,6 +11,9 @@ https://github.com/freeok/so-novel/tree/76150dbd2827b4de97cde83cffb3ee367bc9be3a
 https://github.com/freeok/so-novel/tree/88de8b63d350c53f47a6f26f6af98a8c8304caa7/bundle/rules
 https://github.com/freeok/so-novel/blob/88de8b63d350c53f47a6f26f6af98a8c8304caa7/LICENSE
 
+小说目录第 5 批参考 guohuiyuan/go-novel-dl 的站点清单和适配信息，结合公开网页核对笔趣阁 345、轻之文库、轻小说百科、小説家になろう、天涯书库和同人社。规则采用 Zeroria 声明式格式。每周检查只读取上游 Git 记录和文件，不分发上游程序。
+https://github.com/guohuiyuan/go-novel-dl/tree/262264c7c66938aa682c656f0ea779a6e8dba53b/internal/site
+
 首批漫画站的页面结构与字段选择参考了 handahao666-boop/venera_comic_source 中的公开站点适配。Zeroria 使用声明式 HTML 映射，仓库中不分发第三方脚本、漫画页面或图片。站点名称仅用于识别规则的访问目标。
 https://github.com/handahao666-boop/venera_comic_source/blob/main/dongman_la_fixed_v101.js
 https://github.com/handahao666-boop/venera_comic_source/blob/main/ffppt.js

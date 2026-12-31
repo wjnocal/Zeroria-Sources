@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "api": 1,
+  "rule": {
+    "id": "biquge345",
+    "name": "笔趣阁 345",
+    "baseUrl": "https://www.xbiquge345.com/",
+    "enabled": true,
+    "defaultSelected": false,
+    "comment": "站内书名搜索有冷却时间。支持粘贴详情链接。",
+    "search": {
+      "url": "https://www.xbiquge345.com/s.php",
+      "method": "post",
+      "data": {
+        "type": "articlename",
+        "s": "%s",
+        "submit": ""
+      },
+      "result": "ul.search li:not(.fen)",
+      "bookName": ".name a",
+      "author": ".zuo a",
+      "latestChapter": ".jie a",
+      "minIntervalMillis": 40000
+    },
+    "book": {
+      "bookName": ".right_border h1",
+      "author": ".x1 a",
+      "intro": ".x3"
+    },
+    "toc": {
+      "item": "ul.info a[href*=\"/chapter/\"]"
+    },
+    "chapter": {
+      "paragraphTagClosed": true,
+      "filterTag": "script, style, iframe, noscript",
+      "title": "#neirong h1",
+      "content": "#txt,div.txt",
+      "filterTxt": "一秒记住【笔趣阁小说网】xbiquge345\\.com，更新快，无弹窗！|[（(]本章未完，请点击下一页继续阅读[）)]"
+    },
+    "crawl": {
+      "timeoutMillis": 18000,
+      "minIntervalMillis": 1500,
+      "maxIntervalMillis": 2300,
+      "maxRetries": 1,
+      "concurrency": 1
+    }
+  }
+}

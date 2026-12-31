@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "api": 1,
+  "rule": {
+    "id": "syosetu",
+    "name": "小説家になろう",
+    "baseUrl": "https://ncode.syosetu.com/",
+    "enabled": true,
+    "defaultSelected": false,
+    "comment": "日文，粘贴普通分区的多章作品网址。搜索位于其他域名，单篇作品无目录。",
+    "search": {
+      "disabled": true
+    },
+    "book": {
+      "bookName": "h1.p-novel__title",
+      "author": ".p-novel__author a",
+      "intro": "#novel_ex, .p-novel__summary"
+    },
+    "toc": {
+      "item": ".p-eplist a.p-eplist__subtitle[href]",
+      "nextPage": "a.c-pager__item--next[href]"
+    },
+    "chapter": {
+      "title": ".p-novel__subtitle-episode, h1.p-novel__title--rensai",
+      "content": ".p-novel__body .js-novel-text:not(.p-novel__text--preface):not(.p-novel__text--afterword)",
+      "filterTag": "script, style, rt, rp",
+      "paragraphTagClosed": true
+    },
+    "crawl": {
+      "timeoutMillis": 20000,
+      "minIntervalMillis": 1600,
+      "maxIntervalMillis": 2400,
+      "maxRetries": 1,
+      "concurrency": 1
+    }
+  }
+}

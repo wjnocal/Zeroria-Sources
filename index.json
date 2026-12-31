@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 4,
+  "revision": 5,
   "novels": [
     {
       "id": "fanqie",
@@ -225,6 +225,48 @@
       "version": 1,
       "api": 1,
       "sha256": "757f6ffc8eca3615fb73f808bf29230f2d8384fb8b494012b9fbb50ee6572739"
+    },
+    {
+      "id": "biquge345",
+      "name": "笔趣阁 345",
+      "version": 1,
+      "api": 1,
+      "sha256": "5e894c4565c28bca3463b62b6b913320741d917dcfe72dbb2a9df10b78709f40"
+    },
+    {
+      "id": "linovel",
+      "name": "轻之文库",
+      "version": 1,
+      "api": 1,
+      "sha256": "69413c8061746f258842d4ec782d410c2f36602339608abd29543fe12f23ae5c"
+    },
+    {
+      "id": "lnovel",
+      "name": "轻小说百科",
+      "version": 1,
+      "api": 1,
+      "sha256": "82e556bba8762df4295fffa0e889f340724500ac9168aed236bf181ddb1454dd"
+    },
+    {
+      "id": "syosetu",
+      "name": "小説家になろう",
+      "version": 1,
+      "api": 1,
+      "sha256": "778f759ce589153e631bca4518b6957ec53a9ff43e4fd24550025c73ffc8a278"
+    },
+    {
+      "id": "tianyabooks",
+      "name": "天涯书库",
+      "version": 1,
+      "api": 1,
+      "sha256": "a649dd5a8f1413ea4cec9b43bdc7aaf6a0c70f2dc4806cf788d96f5af89ecfb3"
+    },
+    {
+      "id": "tongrenshe",
+      "name": "同人社",
+      "version": 1,
+      "api": 1,
+      "sha256": "2aad664da3cc103960f3c1f012c1c4b0275737e3e43a27b31a92a8d1fb8f0c84"
     }
   ]
 }

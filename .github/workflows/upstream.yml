@@ -9,7 +9,19 @@ permissions:
 
 jobs:
   compare:
+    name: Review ${{ matrix.upstream.repository }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        upstream:
+          - repository: freeok/so-novel
+            directory: bundle/rules
+            checker: upstream.py
+          - repository: guohuiyuan/go-novel-dl
+            directory: internal/site
+            checker: upstream_go.py
     steps:
       - uses: actions/checkout@v4
         with:
@@ -17,11 +29,13 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          repository: freeok/so-novel
+          repository: ${{ matrix.upstream.repository }}
           ref: main
           fetch-depth: 0
-          sparse-checkout: bundle/rules
+          sparse-checkout: ${{ matrix.upstream.directory }}
           path: upstream
           persist-credentials: false
       - name: Report changes without importing or executing upstream code
-        run: python3 publisher/tools/upstream.py upstream >> "$GITHUB_STEP_SUMMARY"
+        env:
+          CHECKER: ${{ matrix.upstream.checker }}
+        run: python3 "publisher/tools/$CHECKER" upstream >> "$GITHUB_STEP_SUMMARY"

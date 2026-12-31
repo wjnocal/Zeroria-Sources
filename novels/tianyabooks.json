@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "api": 1,
+  "rule": {
+    "id": "tianyabooks",
+    "name": "天涯书库",
+    "baseUrl": "https://www.tianyabooks.com/",
+    "enabled": true,
+    "defaultSelected": false,
+    "comment": "粘贴作品目录网址。仅支持有目录和文字正文的作品。",
+    "search": {
+      "disabled": true
+    },
+    "book": {
+      "bookName": ".catalog h1, .book h1",
+      "intro": ".intro, .description"
+    },
+    "toc": {
+      "item": ".idx-list a[href$=\".html\"],.mulu-list a[href$=\".html\"],.book dl dd a[href$=\".html\"]"
+    },
+    "chapter": {
+      "paragraphTagClosed": true,
+      "filterTag": "script,style,iframe,.meta,.page,.pages,.ad,.title,h1,.nav",
+      "title": "h1",
+      "content": "div.article,#main > p"
+    },
+    "crawl": {
+      "timeoutMillis": 18000,
+      "minIntervalMillis": 1500,
+      "maxIntervalMillis": 2300,
+      "maxRetries": 1,
+      "concurrency": 1
+    }
+  }
+}

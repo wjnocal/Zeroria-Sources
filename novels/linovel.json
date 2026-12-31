@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "api": 1,
+  "rule": {
+    "id": "linovel",
+    "name": "轻之文库",
+    "baseUrl": "https://www.linovel.net/",
+    "enabled": true,
+    "defaultSelected": false,
+    "comment": "粘贴轻之文库作品链接，公开章节可读。暂未启用关键词搜索。",
+    "search": {
+      "disabled": true
+    },
+    "book": {
+      "bookName": "h1.book-title",
+      "author": ".book-author a, .novelist a",
+      "intro": ".book-intro, .introduction .about-text"
+    },
+    "toc": {
+      "item": ".catalog-list ul.chapter-list a[href], .section[data-index-name] .chapter-list a[href]"
+    },
+    "chapter": {
+      "title": "h1.title, .article-title",
+      "content": "#readerArticle, .article-text",
+      "filterTag": "script,style",
+      "paragraphTagClosed": true
+    },
+    "crawl": {
+      "timeoutMillis": 20000,
+      "minIntervalMillis": 1600,
+      "maxIntervalMillis": 2300,
+      "maxRetries": 1,
+      "concurrency": 1
+    }
+  }
+}

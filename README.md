@@ -71,6 +71,21 @@ python3 tools/comics.py --root ../comic-candidate export --output ../comic-subsc
 
 iOS 与 HarmonyOS 的接入方可使用相同的索引、稳定 ID、版本和验签公钥。是否已实现更新入口取决于各客户端的版本。详见[接入协议与验收清单](docs/protocol.md)。
 
+### 第 5 批新增小说书源
+
+本批新增 6 个 API 1 书源，目录共 38 项。新源默认不勾选，更新后请在书源管理中按需选择。使用链接时，把作品详情页或目录页的完整网址粘贴到「在线搜书」输入框。
+
+| 来源 | 使用方式 | 使用限制 |
+| --- | --- | --- |
+| [笔趣阁 345](novels/biquge345.json) | 书名搜索或详情页链接 | 搜索请求间隔至少 40 秒 |
+| [轻之文库](novels/linovel.json) | 作品链接 | 仅限公开章节 |
+| [轻小说百科](novels/lnovel.json) | 作品详情页链接 | 仅限公开网页 |
+| [小説家になろう](novels/syosetu.json) | 作品链接 | 日文普通分区，需有多章目录 |
+| [天涯书库](novels/tianyabooks.json) | 目录页链接 | 需有文字正文 |
+| [同人社](novels/tongrenshe.json) | 作品详情页链接 | 暂不支持站内搜索 |
+
+后 5 个来源仅支持链接。小説家になろう、天涯书库和同人社在部分网络上可能超时、断连或拒绝访问。实测范围为公开样本，无法保证每部作品的章节都可访问。
+
 ### 为三端准备离线规则
 
 先核对客户端内置公钥的 SPKI DER 指纹，再在受信任的仓库副本中运行 [导出工具](tools/export_bundle.py)。目标目录应为新目录。
@@ -116,13 +131,23 @@ python3 -m unittest discover -s tests -v
 
 ### 上游变更跟踪
 
-[Review upstream changes](.github/workflows/upstream.yml) 每周一 UTC 03:17 比较 [freeok/so-novel](https://github.com/freeok/so-novel) 与[已审核基准](https://github.com/freeok/so-novel/tree/88de8b63d350c53f47a6f26f6af98a8c8304caa7/bundle/rules)，也可在 Actions 中手动运行。任务摘要列出新增、移除、变更的规则和涉及的 Java 文件。工作流只有读取权限，不运行上游程序、不自动导入或签名。完成审核后再更新 [tools/upstream.py](tools/upstream.py) 中的基准。
+[Review upstream changes](.github/workflows/upstream.yml) 每周一 UTC 03:17 运行，也可在 Actions 中手动触发。两个任务独立比较各自的审核基准与上游 `main`，其中一个失败时另一个仍会生成摘要。
 
-也可以对一份含基准和目标提交的本地 so-novel 完整副本生成报告。
+| 上游 | 审核基准 | 检查内容 |
+| --- | --- | --- |
+| freeok/so-novel | [88de8b6](https://github.com/freeok/so-novel/tree/88de8b63d350c53f47a6f26f6af98a8c8304caa7/bundle/rules) | JSON 规则的新增、移除和字段变更，以及涉及的 Java 文件 |
+| guohuiyuan/go-novel-dl | [262264c](https://github.com/guohuiyuan/go-novel-dl/tree/262264c7c66938aa682c656f0ea779a6e8dba53b/internal/site) | 注册站点、注册域名、默认列表和 `internal/site/` 内适配器、共享代码、资源及测试的变更 |
+
+本地也可以对含审核基准至目标提交历史的 Git 副本生成报告。工具读取 `HEAD`，不读取工作区未提交的改动。
 
 ```sh
 python3 tools/upstream.py /path/to/so-novel
+python3 tools/upstream_go.py /path/to/go-novel-dl
 ```
+
+go-novel-dl 按 `NewDefaultRegistry` 的静态注册语句和 `defaultAvailableSiteKeys` 的字面列表统计，忽略注释中的停用站点。若基准缺失或不在当前历史中、格式变化导致解析失败、站点 ID 重复或默认列表引用未注册站点，任务会报错，请人工核查。注册仅表示上游收录，不能代替搜索、目录、正文和完整性实测。
+
+工作流仅有读取权限，不运行上游程序，不访问小说网站，不自动导入、签名或发布规则。审核变更并复测受影响的适配器后，再更新对应检查工具（[so-novel](tools/upstream.py) 或 [go-novel-dl](tools/upstream_go.py)）中的 `BASE` 和上表基准。
 
 ## 许可与来源
 

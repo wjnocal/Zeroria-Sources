@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "api": 1,
+  "rule": {
+    "id": "tongrenshe",
+    "name": "同人社",
+    "baseUrl": "https://tongrenshe.cc/",
+    "enabled": true,
+    "defaultSelected": false,
+    "comment": "粘贴作品详情网址，暂不支持站内搜索。",
+    "search": {
+      "disabled": true
+    },
+    "book": {
+      "bookName": ".book_info h1",
+      "author": ".infos .date a[href*=\"/author/\"]",
+      "intro": ".book_info .intro"
+    },
+    "toc": {
+      "item": ".book_list a[href*=\"/tongren/\"]"
+    },
+    "chapter": {
+      "paragraphTagClosed": true,
+      "filterTag": "script, style, iframe, noscript",
+      "title": ".read_chapterName h1",
+      "content": ".read_chapterDetail"
+    },
+    "crawl": {
+      "timeoutMillis": 18000,
+      "minIntervalMillis": 1500,
+      "maxIntervalMillis": 2300,
+      "maxRetries": 1,
+      "concurrency": 1
+    }
+  }
+}
